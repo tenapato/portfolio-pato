@@ -80,12 +80,12 @@
     },
     {
       "id": "settlr",
-      "file": "settlr-app-store.jpg",
-      "kind": "Existing project App Store asset",
-      "source": "settlr_v2/App/docs/app-store-assets/01-dashboard.jpg",
-      "alt": "Settlr App Store preview showing its monthly finance dashboard",
+      "file": "settlr-ios-analysis.jpg",
+      "kind": "Native iOS simulator capture of the current Analysis screen with sample data",
+      "source": "settlr_v2/App/Settlr/Views/Main/Analysis/AnalysisView.swift, captured 2026-11-30 in an isolated build with a sample AnalysisVM",
+      "alt": "Settlr iOS financial analysis screen with the 70/20/10 breakdown and Soroban insights, using sample data",
       "layout": "portrait",
-      "originalFile": "source-captures/settlr.jpg"
+      "originalFile": "source-captures/settlr-ios-analysis.png"
     },
     {
       "id": "settlr-panel",

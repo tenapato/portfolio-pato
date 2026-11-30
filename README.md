@@ -29,6 +29,8 @@ Costco Mascotas / Cody describes the pet-insurance redesign and purchase platfor
 
 The Kasane description is based on its public [README](https://github.com/tenapato/kasane-mcp); Settlr uses its private project documentation. Existing project and career descriptions were edited from the previous portfolio. The Username Generator links use the repository and package's actual underscore spelling.
 
+Settlr's iOS preview is a native simulator capture of its current Analysis screen, using sample financial data in an isolated capture build. The description includes Soroban's chat-based transaction entry and financial analysis, verified against the iOS and web implementations.
+
 Build Hub, BKR, PostulaT, and Litho-Graphic use descriptions and technology tags verified against their project documentation and package manifests. Their cards, along with Settlr, display a private-source label and omit repository links.
 
 ## Verification
