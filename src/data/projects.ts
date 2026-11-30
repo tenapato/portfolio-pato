@@ -177,10 +177,10 @@ export const projects: Project[] = [
     previews: [
       {
         label: 'iOS app',
-        image: '/projects/settlr-app-store.jpg',
+        image: '/projects/settlr-ios-analysis.jpg',
         alt: {
-          en: 'Settlr App Store preview showing its monthly finance dashboard',
-          es: 'Vista previa de Settlr en la App Store con su panel mensual de finanzas',
+          en: 'Settlr iOS financial analysis screen with the 70/20/10 breakdown and Soroban insights, using sample data',
+          es: 'Pantalla de análisis financiero de Settlr para iOS con la distribución 70/20/10 y el resumen de Soroban, con datos de ejemplo',
         },
         layout: 'portrait',
       },
@@ -195,8 +195,8 @@ export const projects: Project[] = [
       },
     ],
     description: {
-      en: 'A native iOS app and web panel for tracking income and expenses, managing shared bills, and reviewing spending and savings.',
-      es: 'Una app nativa de iOS y un panel web para registrar ingresos y gastos, organizar cuentas compartidas y dar seguimiento a tus gastos y ahorros.',
+      en: 'A native iOS app and web panel for tracking income and expenses, managing shared bills, and reviewing savings. Soroban, its AI assistant, records transactions through chat and helps analyze spending, savings, and investments.',
+      es: 'Una app nativa de iOS y un panel web para registrar ingresos y gastos, organizar cuentas compartidas y dar seguimiento al ahorro. Soroban, su asistente de IA, registra movimientos por chat y ayuda a analizar gastos, ahorros e inversiones.',
     },
     tags: ['Swift', 'SwiftUI', 'React', 'Cloudflare Workers'],
     sourceVisibility: 'private',
