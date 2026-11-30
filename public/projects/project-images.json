@@ -2,6 +2,14 @@
   "description": "Authentic project screenshots, repository assets, and usage documentation. No generated concept covers.",
   "assets": [
     {
+      "id": "costco-cody",
+      "file": "costco-cody.jpg",
+      "kind": "Existing project social-preview artwork",
+      "source": "cody/costco-mascotas/public/social-preview.png",
+      "alt": "Costco Mascotas project artwork showing a member using the pet insurance website with her dog beside her",
+      "layout": "screen"
+    },
+    {
       "id": "build-hub",
       "file": "build-hub-screenshot.jpg",
       "kind": "Actual dashboard screenshot with test fixture projects",

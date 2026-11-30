@@ -24,6 +24,22 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'costco-cody', title: 'Costco Mascotas / Cody', category: 'Apps & platforms',
+    description: {
+      en: 'A redesign and full-stack pet insurance platform for Costco members, built with Cody. Covers membership validation, quotes for multiple pets, checkout, and policy issuance, with GMX and Lockton integrations.',
+      es: 'Rediseño y desarrollo full stack de una plataforma de seguros para mascotas de socios Costco, junto con Cody. Incluye validación de membresía, cotizaciones para varias mascotas, pago y emisión de pólizas, con integraciones de GMX y Lockton.',
+    },
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Bun', 'Supabase'],
+    previews: [{
+      image: '/projects/costco-cody.jpg',
+      alt: {
+        en: 'Costco Mascotas project artwork showing a member using the pet insurance website with her dog beside her',
+        es: 'Imagen del proyecto Costco Mascotas con una socia usando el sitio de seguros para mascotas junto a su perro',
+      },
+    }],
+    sourceVisibility: 'private',
+  },
+  {
     id: 'ruut', title: 'RUUT', category: 'Apps & platforms',
     description: {
       en: 'The backend behind an investment app. I built its services from the ground up, then worked on trading, ledgers, and payment integrations.',

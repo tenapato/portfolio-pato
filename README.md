@@ -25,6 +25,8 @@ To show a resume link, set `NEXT_PUBLIC_CV_LINK` to the public document URL befo
 
 ## Project references
 
+Costco Mascotas / Cody describes the pet-insurance redesign and purchase platform. Its description and technology tags are based on `cody/costco-mascotas/README.md` and `package.json`; its preview reuses that project's `public/social-preview.png` artwork. The source is private, and the card has no external link until a public project URL is confirmed.
+
 The Kasane description is based on its public [README](https://github.com/tenapato/kasane-mcp); Settlr uses its private project documentation. Existing project and career descriptions were edited from the previous portfolio. The Username Generator links use the repository and package's actual underscore spelling.
 
 Build Hub, BKR, PostulaT, and Litho-Graphic use descriptions and technology tags verified against their project documentation and package manifests. Their cards, along with Settlr, display a private-source label and omit repository links.
