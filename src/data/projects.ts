@@ -24,6 +24,18 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'ruut', title: 'RUUT', category: 'Apps & platforms',
+    description: {
+      en: 'The backend behind an investment app. I built its services from the ground up, then worked on trading, ledgers, and payment integrations.',
+      es: 'El backend de una app de inversión. Construí sus servicios desde cero y después trabajé en la operación bursátil, los libros contables y las integraciones de pago.',
+    },
+    tags: ['TypeScript', 'Node.js', 'MongoDB', 'AWS'],
+    previews: [{ image: '/projects/ruut.png' }],
+    externalLinks: [
+      { label: 'App Store', url: 'https://apps.apple.com/mx/app/ruut/id1636922548' },
+    ],
+  },
+  {
     id: 'costco-cody', title: 'Costco Mascotas / Cody', category: 'Apps & platforms',
     description: {
       en: 'A redesign and full-stack pet insurance platform for Costco members, built with Cody. Covers membership validation, quotes for multiple pets, checkout, and policy issuance, with GMX and Lockton integrations.',
@@ -38,18 +50,6 @@ export const projects: Project[] = [
       },
     }],
     sourceVisibility: 'private',
-  },
-  {
-    id: 'ruut', title: 'RUUT', category: 'Apps & platforms',
-    description: {
-      en: 'The backend behind an investment app. I built its services from the ground up, then worked on trading, ledgers, and payment integrations.',
-      es: 'El backend de una app de inversión. Construí sus servicios desde cero y después trabajé en la operación bursátil, los libros contables y las integraciones de pago.',
-    },
-    tags: ['TypeScript', 'Node.js', 'MongoDB', 'AWS'],
-    previews: [{ image: '/projects/ruut.png' }],
-    externalLinks: [
-      { label: 'App Store', url: 'https://apps.apple.com/mx/app/ruut/id1636922548' },
-    ],
   },
   {
     id: 'build-hub', title: 'Build Hub', category: 'Developer tools',
