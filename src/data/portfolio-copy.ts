@@ -93,7 +93,7 @@ const en = {
   },
   technologies: (title: string) => `${title} technologies`,
   social: { label: 'Social profiles', github: 'Patricio on GitHub', linkedin: 'Patricio on LinkedIn' },
-  background: { pause: 'Pause background', resume: 'Resume background' },
+  background: { pause: 'Pause animations', resume: 'Resume animations' },
   backToTop: 'Back to top',
 };
 
@@ -191,7 +191,7 @@ export const portfolioCopy: Record<Locale, typeof en> = {
     },
     technologies: (title) => `Tecnologías de ${title}`,
     social: { label: 'Perfiles sociales', github: 'Patricio en GitHub', linkedin: 'Patricio en LinkedIn' },
-    background: { pause: 'Pausar el fondo', resume: 'Reanudar el fondo' },
+    background: { pause: 'Pausar animaciones', resume: 'Reanudar animaciones' },
     backToTop: 'Volver al inicio',
   },
 };

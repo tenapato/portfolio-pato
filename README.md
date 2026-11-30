@@ -20,6 +20,7 @@ Open `http://localhost:3000`. For a production build, run `npm run build`, then 
 - `public/projects/` contains authentic app screenshots, project-owned assets, and captures of repository usage documentation. `project-images.json` records their sources. Portrait app previews, project logos, and usage snippets retain their full aspect ratio. Generated concept covers are not used.
 - `src/styles/globals.css` contains the palette, layout, responsive rules, and reduced-motion styles.
 - `src/lib/terminal-background.ts` types shell commands and syntax-colored code, then scrolls completed lines away. It redraws at a capped frame rate, keeps cursor illumination, and pauses while the page is hidden. The pause control freezes the stream; reduced-motion preferences disable animation. The decorative canvas never captures pointer events.
+- `src/lib/subtle-glitch.ts` adds a short horizontal glitch to one visible project card or the About portrait every 15–25 seconds. It skips hovered and keyboard-focused targets and open image previews. Decorative copies are inert and removed after each burst. The shared animation control, reduced-motion preference, and hidden tabs pause the effect.
 
 To show a resume link, set `NEXT_PUBLIC_CV_LINK` to the public document URL before building. See `.env.example`. Without a URL, the link is hidden. Contact links open an email draft to `tenapatricio@gmail.com`.
 

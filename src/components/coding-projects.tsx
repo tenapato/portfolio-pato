@@ -77,7 +77,7 @@ export default function CodingProjectsComponent({ locale }: { locale: Locale }) 
       <p className="sr-only" role="status">{copy.count(visibleProjects.length, category === 'All' ? undefined : copy.categories[category])}</p>
       <div className="project-grid">
         {visibleProjects.map((project) => (
-          <article className={`project-card${project.previews ? '' : ' project-card-compact'}`} key={project.id}>
+          <article className={`project-card${project.previews ? '' : ' project-card-compact'}`} key={project.id} data-subtle-glitch>
             <ProjectArtwork project={project} locale={locale} onOpen={openPreview} />
             <div className="project-body">
               <p className="project-category">{copy.categories[project.category]}</p>

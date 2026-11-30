@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
 import { portfolioCopy } from '@/data/portfolio-copy';
@@ -8,6 +9,7 @@ import WorkHistoryGithubBranches from '../components/work-history-github-branche
 import CodingProjectsComponent from '../components/coding-projects';
 import PortfolioIntro from '../components/portfolio-intro';
 import TerminalBackground from '../components/terminal-background';
+import { mountSubtleGlitch } from '@/lib/subtle-glitch';
 
 const technologies = [
   'TypeScript / JavaScript',
@@ -31,8 +33,14 @@ const technologies = [
 ];
 
 export default function LandingPage() {
+  const main = useRef<HTMLElement>(null);
+  const [motionPaused, setMotionPaused] = useState(false);
   const locale = useRouter().locale === 'es' ? 'es' : 'en';
   const { title, description, sections, hero, about, projects, work, contact, backToTop } = portfolioCopy[locale];
+
+  useEffect(() => {
+    if (main.current && !motionPaused) return mountSubtleGlitch(main.current);
+  }, [motionPaused]);
 
   return (
     <>
@@ -43,9 +51,9 @@ export default function LandingPage() {
         <meta property="og:title" content={title} />
       </Head>
       <PortfolioIntro locale={locale} />
-      <TerminalBackground locale={locale} />
+      <TerminalBackground locale={locale} paused={motionPaused} onPausedChange={setMotionPaused} />
       <NavBar locale={locale} />
-      <main id="main-content" className="page-content">
+      <main ref={main} id="main-content" className="page-content">
         <section className="hero" aria-labelledby="hero-title">
           <p className="eyebrow">{hero.greeting}</p>
           <h1 id="hero-title"><span className="syntax">&lt;</span>Patricio Tena<span className="syntax"> /&gt;</span></h1>
@@ -72,7 +80,7 @@ export default function LandingPage() {
               </ul>
             </div>
             <figure className="portrait">
-              <div className="portrait-frame"><img src="/patricio-tena.jpg" alt="Patricio Tena" width="989" height="1280" loading="lazy" /></div>
+              <div className="portrait-frame" data-subtle-glitch><img src="/patricio-tena.jpg" alt="Patricio Tena" width="989" height="1280" loading="lazy" /></div>
               <figcaption><span className="syntax">//</span> {about.caption}</figcaption>
             </figure>
           </div>
