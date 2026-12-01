@@ -225,6 +225,68 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 .contact-section > p:not(.eyebrow) { font-size: 16px; margin-bottom: 34px; }
 .site-footer { max-width: 1040px; width: calc(100% - 208px); margin: auto; padding: 28px 0; border-top: 1px solid var(--lightest-navy); font: 10px/1.7 var(--font-mono); display: flex; justify-content: space-between; align-items: center; gap: 22px; color: var(--slate); }
 .site-footer > a:last-child { display: inline-flex; gap: 5px; align-items: center; }
+/* ---------- CRT scroll layer (src/lib/crt-scroll.ts, src/lib/ascii-reveal.ts) ----------
+   Hidden states only apply once the scripts have mounted (html.crt-on / [data-ascii]),
+   so no-JS and reduced-motion visitors always see the finished page. */
+.crt-overlay { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+.crt-overlay::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(204, 214, 246, .028) 0 1px, transparent 1px 3px); }
+.crt-overlay::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 58%, rgba(2, 12, 27, .55) 100%); animation: crt-flicker 5s infinite; }
+.crt-roll { position: absolute; left: 0; right: 0; top: -20%; height: 18%; background: linear-gradient(to bottom, transparent, rgba(100, 255, 218, .025), transparent); animation: crt-roll 9s linear infinite; }
+html[data-crt-paused] .crt-overlay::after, html[data-crt-paused] .crt-roll { animation-play-state: paused; }
+@keyframes crt-flicker { 0%, 100% { opacity: 1; } 46% { opacity: .9; } 47% { opacity: 1; } 48% { opacity: .94; } }
+@keyframes crt-roll { to { transform: translateY(700%); } }
+html.crt-on .section-heading, html.crt-on .contact-section h2, html.crt-on .hero h1 { text-shadow: 0 0 10px rgba(100, 255, 218, .12); }
+
+.crt-cmd, .grep-line { margin: 0 0 14px; font: 12px/1.6 var(--font-mono); color: var(--light-slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crt-cmd { display: none; }
+html.crt-on .crt-cmd { display: block; }
+.contact-section .crt-cmd { width: max-content; max-width: 100%; margin-inline: auto; text-align: left; }
+.crt-user { color: var(--green); }
+.crt-path { color: var(--terminal-keyword); }
+.crt-typed { color: var(--lightest-slate); }
+.crt-result { margin-left: 2ch; color: var(--terminal-comment); }
+.crt-caret { display: inline-block; width: .6em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--green); }
+.crt-cmd[data-done]:not([data-last]) .crt-caret { visibility: hidden; }
+.crt-cmd[data-done][data-last] .crt-caret, .grep-line .crt-caret { animation: crt-blink 1s steps(1) infinite; }
+.grep-line { margin: -12px 0 22px; }
+@keyframes crt-blink { 50% { opacity: 0; } }
+
+html.crt-on [data-crt-decode]:not([data-crt-revealed]) { visibility: hidden; }
+html.crt-on .heading-line { transform-origin: left; transform: scaleX(0); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+html.crt-on [data-crt-revealed] .heading-line { transform: none; }
+
+html.crt-on [data-crt-item] { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--crt-i, 0) * 70ms); }
+html.crt-on .technology-list [data-crt-item], html.crt-on .career-entry[data-crt-item] { transform: translateX(-14px); }
+html.crt-on [data-crt-item='in'] { opacity: 1; transform: none; }
+
+/* CRT "power on": a bright line that opens into the picture. */
+html.crt-on img[data-crt-power='pending'] { transform: scaleY(.01); filter: brightness(3) saturate(0); }
+html.crt-on img[data-crt-power='on'] { animation: crt-power-on .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--crt-delay, 0ms); }
+@keyframes crt-power-on {
+  0% { transform: scaleY(.01) scaleX(.6); filter: brightness(3) saturate(0); }
+  35% { transform: scaleY(.01) scaleX(1); filter: brightness(3) saturate(0); }
+  70% { transform: scaleY(1.04); filter: brightness(1.4) saturate(.6); }
+  100% { transform: none; filter: saturate(.7); }
+}
+
+/* Project cards: screenshots print as ASCII, then resolve into the image. */
+.project-grid[data-ascii] .project-card { transition: opacity .35s, transform .45s cubic-bezier(.2, .7, .2, 1), border-color .25s; }
+.project-grid[data-ascii] .project-card:not([data-ascii-in]) { opacity: 0; transform: translateY(12px); }
+.project-grid[data-ascii] .project-artwork { position: relative; }
+.project-grid[data-ascii] .project-artwork img { transition: opacity .6s ease, filter .6s ease, transform .5s; }
+.project-card[data-ascii-state='scan'] .project-artwork img { opacity: 0; }
+.project-card[data-ascii-state='resolve'] .project-artwork img { filter: blur(4px) saturate(.3); }
+.ascii-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .6s ease; }
+.project-card[data-ascii-state='resolve'] .ascii-canvas { opacity: 0; }
+
+/* Filtered-out cards tear apart before React removes them. */
+.project-card.is-leaving { animation: card-tear .32s steps(4, end) forwards; pointer-events: none; }
+@keyframes card-tear {
+  0% { clip-path: inset(0); transform: none; opacity: 1; }
+  30% { clip-path: inset(18% 0 52% 0); transform: translateX(8px); opacity: .9; }
+  60% { clip-path: inset(64% 0 12% 0); transform: translateX(-6px); opacity: .6; }
+  100% { clip-path: inset(50% 0 50% 0); transform: none; opacity: 0; }
+}
 @media (min-width: 1500px) { .hero { padding-top: 135px; } }
 @media (max-width: 1220px) { .wordmark-details { display: none; } }
 @media (max-width: 1100px) {
@@ -316,6 +378,7 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .glitch-slice { display: none; }
+  .crt-overlay { display: none; }
   .background-toggle { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
