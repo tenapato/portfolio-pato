@@ -9,7 +9,9 @@ import WorkHistoryGithubBranches from '../components/work-history-github-branche
 import CodingProjectsComponent from '../components/coding-projects';
 import PortfolioIntro from '../components/portfolio-intro';
 import TerminalBackground from '../components/terminal-background';
+import { SectionPrompt } from '../components/terminal-prompt';
 import { mountSubtleGlitch } from '@/lib/subtle-glitch';
+import { mountCrtScroll } from '@/lib/crt-scroll';
 
 const technologies = [
   'TypeScript / JavaScript',
@@ -42,6 +44,15 @@ export default function LandingPage() {
     if (main.current && !motionPaused) return mountSubtleGlitch(main.current);
   }, [motionPaused]);
 
+  useEffect(() => {
+    if (main.current) return mountCrtScroll(main.current);
+  }, []);
+
+  // The pause button also stills the CRT flicker and rolling band.
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-crt-paused', motionPaused);
+  }, [motionPaused]);
+
   return (
     <>
       <Head>
@@ -68,6 +79,7 @@ export default function LandingPage() {
           <a className="hero-scroll" href="#about"><span aria-hidden="true">↓</span> {hero.more}</a>
         </section>
         <section id="about" className="section about-section" aria-labelledby="about-title">
+          <SectionPrompt command="cat about.md" />
           <h2 id="about-title" className="section-heading"><span>01.</span> {sections.about} <span className="heading-line" aria-hidden="true" /></h2>
           <div className="about-layout">
             <div className="about-copy">
@@ -86,17 +98,20 @@ export default function LandingPage() {
           </div>
         </section>
         <section id="projects" className="section" aria-labelledby="projects-title">
+          <SectionPrompt command="ls -l ~/projects" />
           <h2 id="projects-title" className="section-heading"><span>02.</span> {sections.projects} <span className="heading-line" aria-hidden="true" /></h2>
           <p className="section-intro">{projects.introduction}</p>
           <CodingProjectsComponent locale={locale} />
           <a className="text-link more-projects" href="https://github.com/tenapato?tab=repositories" target="_blank" rel="noopener noreferrer">{projects.more} <ArrowUpRight size={16} aria-hidden="true" /></a>
         </section>
         <section id="work" className="section work-section" aria-labelledby="work-title">
+          <SectionPrompt command="git log --graph career/main" />
           <h2 id="work-title" className="section-heading"><span>03.</span> {sections.work} <span className="heading-line" aria-hidden="true" /></h2>
           <p className="section-intro">{work.introduction}</p>
           <WorkHistoryGithubBranches locale={locale} />
         </section>
         <section id="contact" className="section contact-section" aria-labelledby="contact-title">
+          <SectionPrompt command="./say-hi.sh" last />
           <p className="eyebrow">04. {contact.eyebrow}</p>
           <h2 id="contact-title">{contact.heading}</h2>
           <p>{contact.description}</p>

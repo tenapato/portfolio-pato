@@ -1,9 +1,15 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Github, ExternalLink, Folder, Lock, X } from 'lucide-react';
 import { Locale, portfolioCopy } from '@/data/portfolio-copy';
 import { Category, Project, ProjectPreview, projects } from '@/data/projects';
+import { mountAsciiReveal } from '@/lib/ascii-reveal';
+import { TYPE_MS, TypedCommand } from './terminal-prompt';
 
 const categories: Category[] = ['All', 'Apps & platforms', 'Developer tools', 'Experiments'];
+const LEAVE_MS = 320;
+
+const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+const inCategory = (category: Category) => projects.filter((project) => category === 'All' || project.category === category);
 
 type PreviewSelection = { image: string; title: string; alt: string };
 type ArtworkProps = { project: Project; locale: Locale; onOpen: (selection: PreviewSelection) => void };
@@ -60,24 +66,55 @@ function ProjectArtwork({ project, locale, onOpen }: ArtworkProps) {
 }
 
 export default function CodingProjectsComponent({ locale }: { locale: Locale }) {
+  // `selected` follows the button right away; `category` changes once the filter command has run.
+  const [selected, setSelected] = useState<Category>('All');
   const [category, setCategory] = useState<Category>('All');
+  const [leaving, setLeaving] = useState<string[]>([]);
   const [selection, setSelection] = useState<PreviewSelection | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const filterRun = useRef(0);
+
+  useEffect(() => {
+    if (grid.current) return mountAsciiReveal(grid.current);
+  }, []);
+
+  async function filter(next: Category) {
+    if (next === selected) return;
+    const run = ++filterRun.current;
+    setSelected(next);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCategory(next);
+      return;
+    }
+    // Let the command finish typing, tear out cards that no longer match, then filter.
+    await wait(command(next).length * TYPE_MS + 120);
+    if (run !== filterRun.current) return;
+    const kept = new Set(inCategory(next).map((project) => project.id));
+    setLeaving(visibleProjects.filter((project) => !kept.has(project.id)).map((project) => project.id));
+    await wait(LEAVE_MS);
+    if (run !== filterRun.current) return;
+    setCategory(next);
+    setLeaving([]);
+  }
+
   function openPreview(preview: PreviewSelection) {
     setSelection(preview);
     dialog.current?.showModal();
   }
-  const visibleProjects = projects.filter((project) => category === 'All' || project.category === category);
+  const visibleProjects = inCategory(category);
   const { projects: copy, technologies } = portfolioCopy[locale];
+  const command = (item: Category) => item === 'All' ? 'ls' : `ls | grep -i "${copy.categories[item].toLowerCase()}"`;
   return (
     <div className="project-browser">
       <div className="project-filters" role="group" aria-label={copy.filters}>
-        {categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{copy.categories[item]}<span>{item === 'All' ? projects.length : projects.filter((project) => project.category === item).length}</span></button>)}
+        {categories.map((item) => <button type="button" key={item} aria-pressed={selected === item} onClick={() => filter(item)}>{copy.categories[item]}<span>{item === 'All' ? projects.length : projects.filter((project) => project.category === item).length}</span></button>)}
       </div>
+      <TypedCommand command={command(selected)} result={copy.matches(inCategory(selected).length)} />
       <p className="sr-only" role="status">{copy.count(visibleProjects.length, category === 'All' ? undefined : copy.categories[category])}</p>
-      <div className="project-grid">
+      <div className="project-grid" ref={grid}>
         {visibleProjects.map((project) => (
-          <article className={`project-card${project.previews ? '' : ' project-card-compact'}`} key={project.id} data-subtle-glitch>
+          <article className={`project-card${project.previews ? '' : ' project-card-compact'}${leaving.includes(project.id) ? ' is-leaving' : ''}`} key={project.id} data-subtle-glitch>
             <ProjectArtwork project={project} locale={locale} onOpen={openPreview} />
             <div className="project-body">
               <p className="project-category">{copy.categories[project.category]}</p>
